@@ -13,7 +13,7 @@ env-cleanup:
 	@read -p "Are you sure to cleanup pg volumes? [y/N]: " ans; \
 	if [ "$$ans" = "y" ]; then \
 		docker compose down letsgo-postgres port-forwarder && \
-		rm -rf out/pgdata && \
+		rm -rf ${PROJECT_ROOT}/out/pgdata && \
 		echo "Pg volumes successfully cleared"; \
 	else \
 		echo "Cleanup rejected"; \
@@ -58,4 +58,4 @@ letsgo-run:
 	@export LOGGER_FOLDER=${PROJECT_ROOT}/out/logs && \
 	export POSTGRES_HOST=localhost && \
 	go mod tidy && \
-	go run cmd/letsgo/main.go
+	go run ${PROJECT_ROOT}/cmd/letsgo/main.go

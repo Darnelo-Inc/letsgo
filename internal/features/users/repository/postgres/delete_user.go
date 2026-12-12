@@ -12,8 +12,8 @@ func (r *UsersRepository) DeleteUser(ctx context.Context, id int) error {
 	defer cancel()
 
 	query := `
-  DELETE from letsgo.users
-  WHERE id=$1
+  DELETE FROM letsgo.users
+  WHERE id=$1;
   `
 
 	cmdTag, err := r.pool.Exec(ctx, query, id)
