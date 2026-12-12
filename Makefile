@@ -12,8 +12,8 @@ env-down:
 env-cleanup:
 	@read -p "Are you sure to cleanup pg volumes? [y/N]: " ans; \
 	if [ "$$ans" = "y" ]; then \
-		docker compose down letsgo-postgres && \
-		rm -rf out/pgdata && \
+		docker compose down letsgo-postgres port-forwarder && \
+		rm -rf ${PROJECT_ROOT}/out/pgdata && \
 		echo "Pg volumes successfully cleared"; \
 	else \
 		echo "Cleanup rejected"; \
@@ -53,3 +53,9 @@ migrate-action:
 		-path /migrations \
 		-database postgres://${POSTGRES_USER}:${POSTGRES_PASSWORD}@letsgo-postgres:5432/${POSTGRES_DB}?sslmode=disable \
 		"$(action)"
+
+letsgo-run:
+	@export LOGGER_FOLDER=${PROJECT_ROOT}/out/logs && \
+	export POSTGRES_HOST=localhost && \
+	go mod tidy && \
+	go run ${PROJECT_ROOT}/cmd/letsgo/main.go
